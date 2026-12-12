@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ng Ah Tiến – Creator thời trang tối giản &amp; Hàn Quốc trên TikTok</title>
+<meta name="description" content="Ng Ah Tiến – creator thời trang tối giản và Hàn Quốc trên TikTok (@tinen). Nhận hợp tác với nhãn hàng, làm TikTok trọn gói và tự động hóa quy trình làm nội dung bằng AI.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --ink: #111114;
+    --ink-2: #4a4a52;
+    --ink-3: #6b6b74;
+    --line: #e4e4e9;
+    --accent: #3346e6;          /* màu nhấn duy nhất */
+    --accent-soft: #eef0ff;
+    --radius: 22px;
+    --radius-sm: 14px;
+    --shadow: 0 1px 2px rgba(17,17,20,.04), 0 8px 24px rgba(17,17,20,.06);
+    --shadow-hover: 0 2px 4px rgba(17,17,20,.05), 0 16px 40px rgba(17,17,20,.10);
+    --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1120px;
+    --bar-h: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 12px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; }
+  .skip:focus { left: 12px; }
+
+  /* ---------- Thanh trên cùng ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.82);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .topbar.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(17,17,20,.05); }
+  .topbar .wrap { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -0.02em; display: inline-flex; align-items: center; min-height: 44px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-left: 4px; margin-top: 8px; }
+  .nav { display: none; }
+  .nav a { text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 15px; padding: 10px 12px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a:hover { color: var(--ink); background: var(--bg); }
+
+  /* ---------- Nút ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px;
+    border-radius: 999px; border: 1.5px solid transparent;
+    font: 600 16px/1.2 var(--font); text-decoration: none; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(51,70,230,.28); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(51,70,230,.34); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { transform: translateY(-1px); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* ---------- Bố cục phần ---------- */
+  section { padding: 64px 0; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title { font-size: clamp(28px, 7vw, 44px); font-weight: 800; }
+  .section-lead { color: var(--ink-2); margin-top: 14px; max-width: 640px; font-size: 17px; }
+  .section-head { margin-bottom: 32px; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 24px; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card h3 { font-size: 20px; font-weight: 700; }
+  .card p { color: var(--ink-2); margin-top: 8px; }
+  .grid { display: grid; gap: 16px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .tag {
+    display: inline-flex; align-items: center; min-height: 36px;
+    padding: 6px 14px; border-radius: 999px; background: var(--bg);
+    font-size: 15px; font-weight: 500; color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .icon {
+    width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .icon svg { width: 22px; height: 22px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 28px 0 56px; }
+  .hero-grid { display: grid; gap: 28px; align-items: center; }
+  .hero-photo {
+    position: relative; border-radius: 28px; overflow: hidden; background: #dcdce0;
+    box-shadow: var(--shadow-hover); aspect-ratio: 683 / 1024; max-height: 72vh; margin: 0 auto; width: 100%;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .hero-badge {
+    position: absolute; left: 14px; bottom: 14px; right: 14px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 600;
+  }
+  .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 4px var(--accent-soft); }
+  .hero h1 { font-size: clamp(40px, 12vw, 76px); font-weight: 800; letter-spacing: -0.035em; }
+  .hero-tagline { font-size: clamp(19px, 5vw, 24px); font-weight: 500; color: var(--ink-2); margin-top: 14px; line-height: 1.4; max-width: 520px; }
+  .hero-tagline strong { color: var(--ink); font-weight: 700; }
+  .hero-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .hero .tags { margin-top: 24px; }
+
+  /* ---------- Về mình ---------- */
+  .about-card { padding: 28px; }
+  .about-card p { font-size: 17px; color: var(--ink-2); }
+  .about-card p + p { margin-top: 14px; }
+  .about-card strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Phong cách & kênh ---------- */
+  .style-grid { display: grid; gap: 16px; }
+  .channel { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .channel:first-of-type { border-top: 0; padding-top: 4px; }
+  .channel b { display: block; font-weight: 700; }
+  .channel span { color: var(--ink-2); font-size: 15px; }
+  .channel .icon { margin: 0; flex: none; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .ph {
+    aspect-ratio: 3 / 4; border-radius: var(--radius-sm);
+    background:
+      repeating-linear-gradient(135deg, rgba(17,17,20,.035) 0 10px, transparent 10px 20px),
+      var(--surface);
+    border: 1.5px dashed #c9c9d1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    text-align: center; padding: 12px; color: var(--ink-3); font-size: 14px; font-weight: 500;
+  }
+  .ph svg { width: 28px; height: 28px; opacity: .6; }
+  .ph-num { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); }
+
+  /* ---------- Hợp tác ---------- */
+  .collab { background: var(--ink); color: #fff; border-radius: 32px; padding: 40px 22px; margin: 0 12px; }
+  .collab .section-title { color: #fff; }
+  .collab .section-lead { color: #c6c6cf; }
+  .collab .eyebrow { color: #aab3ff; }
+  .collab .card { background: #1d1d22; box-shadow: none; border: 1px solid #2c2c33; }
+  .collab .card h3 { color: #fff; }
+  .collab .card p { color: #b9b9c2; }
+  .collab .icon { background: rgba(170,179,255,.14); color: #aab3ff; }
+  .collab-note {
+    margin-top: 24px; display: flex; gap: 12px; align-items: flex-start;
+    padding: 18px 20px; border-radius: var(--radius-sm); background: #1d1d22; border: 1px solid #2c2c33;
+    font-weight: 600; color: #fff;
+  }
+  .collab-note svg { width: 22px; height: 22px; color: #aab3ff; flex: none; margin-top: 2px; }
+  .collab .btn { margin-top: 24px; width: 100%; }
+
+  /* ---------- Dịch vụ ---------- */
+  .service h3 { font-size: 22px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0 0; }
+  .flow li {
+    font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: var(--bg); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .flow li:not(:last-child)::after { content: "→"; color: var(--ink-3); font-weight: 500; margin-left: 2px; }
+
+  /* ---------- Quy trình ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+  .step { position: relative; display: flex; gap: 16px; padding-bottom: 20px; }
+  .step:last-child { padding-bottom: 0; }
+  .step-num {
+    flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow);
+    display: grid; place-items: center; font-weight: 800; font-size: 18px; position: relative; z-index: 1;
+  }
+  .step:first-child .step-num { background: var(--accent); color: #fff; }
+  .step:not(:last-child)::before {
+    content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: var(--line);
+  }
+  .step-body { background: var(--surface); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 14px 18px; flex: 1; }
+  .step-body b { display: block; font-size: 17px; }
+  .step-body span { color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- Kinh nghiệm ---------- */
+  .exp { display: grid; gap: 16px; }
+  .exp-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .exp-meta .tag { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .exp p { font-size: 17px; }
+
+  /* ---------- Kỹ năng ---------- */
+  .skill-grid { display: grid; gap: 16px; }
+  .skill-card h3 { font-size: 15px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  .skill-card .tag { background: var(--surface); }
+
+  /* ---------- Học vấn ---------- */
+  .edu { display: flex; gap: 16px; align-items: flex-start; }
+  .edu .icon { margin: 0; flex: none; }
+  .edu h3 { font-size: 20px; }
+  .edu p { color: var(--ink-2); margin-top: 4px; }
+
+  /* ---------- Liên hệ ---------- */
+  .contact-card { text-align: center; padding: 40px 22px; }
+  .contact-card .section-lead { margin-left: auto; margin-right: auto; }
+  .contact-list { display: grid; gap: 12px; margin-top: 28px; }
+  .contact-btn {
+    display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px;
+    border-radius: 18px; background: var(--bg); border: 1.5px solid var(--line);
+    text-decoration: none; text-align: left; font-weight: 700; font-size: 17px;
+    transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+  }
+  .contact-btn:hover { border-color: var(--ink); transform: translateY(-1px); background: var(--surface); }
+  .contact-btn small { display: block; font-weight: 500; font-size: 14px; color: var(--ink-3); }
+  .contact-btn .icon { margin: 0; flex: none; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .contact-btn .arrow { margin-left: auto; color: var(--ink-3); font-size: 20px; }
+  .contact-btn.is-main { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .contact-btn.is-main small, .contact-btn.is-main .arrow { color: rgba(255,255,255,.85); }
+  .contact-btn.is-main .icon { color: var(--accent); }
+
+  footer { padding: 32px 0 40px; text-align: center; color: var(--ink-3); font-size: 15px; }
+
+  /* ---------- Hiệu ứng hiện dần (chỉ khi JS chạy) ---------- */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .reveal.d1 { transition-delay: .08s; }
+  .js .reveal.d2 { transition-delay: .16s; }
+  .js .reveal.d3 { transition-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ---------- Máy tính bảng ---------- */
+  @media (min-width: 640px) {
+    .wrap { padding: 0 32px; }
+    section { padding: 88px 0; }
+    .hero-actions { flex-direction: row; flex-wrap: wrap; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-list { grid-template-columns: repeat(3, 1fr); }
+    .contact-btn { flex-direction: column; text-align: center; padding: 24px 16px; gap: 10px; }
+    .contact-btn .arrow { display: none; }
+    .collab { padding: 64px 40px; margin: 0 24px; }
+    .collab .btn { width: auto; }
+    .card { padding: 28px; }
+  }
+
+  /* ---------- Máy tính ---------- */
+  @media (min-width: 960px) {
+    :root { --bar-h: 72px; }
+    .nav { display: flex; gap: 4px; }
+    .hero { padding: 56px 0 96px; }
+    .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 64px; }
+    .hero-photo { max-height: 640px; }
+    .style-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .skill-grid { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .step { flex-direction: column; padding-bottom: 0; }
+    .step:not(:last-child)::before { left: 48px; right: -16px; top: 23px; bottom: auto; width: auto; height: 2px; }
+    .step-body { padding: 18px; }
+    .exp { grid-template-columns: 1fr 2fr; align-items: center; }
+    .collab { max-width: calc(var(--wrap) + 80px); margin: 0 auto; padding: 80px 56px; }
+    .collab > .wrap { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+<!-- 0. Thanh trên cùng -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#dau-trang" aria-label="Ng Ah Tiến – về đầu trang">Ng Ah Tiến<span class="brand-dot" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#ve-minh">Về mình</a>
+      <a href="#hop-tac">Hợp tác</a>
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#ky-nang">Kỹ năng</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="#lien-he">Liên hệ</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+  <!-- 1. Đầu trang -->
+  <section class="hero" id="dau-trang">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow reveal">Fashion creator · TikTok @tinen</span>
+        <h1 class="reveal d1">Ng Ah Tiến</h1>
+        <p class="hero-tagline reveal d2">Creator thời trang <strong>tối giản &amp; Hàn Quốc</strong> trên TikTok</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn btn-primary" href="#lien-he">Hợp tác với mình</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@tinen" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.73 5.73 0 0 0-.77-.05A5.69 5.69 0 0 0 4.17 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
+            Xem TikTok @tinen
+          </a>
+        </div>
+        <ul class="tags reveal d3" aria-label="Phong cách">
+          <li class="tag">Tối giản</li>
+          <li class="tag">Hàn Quốc</li>
+          <li class="tag">Unisex</li>
+        </ul>
+      </div>
+      <div class="hero-photo reveal d1">
+        <img src="chan-dung.webp" width="683" height="1024" alt="Chân dung Ng Ah Tiến mặc vest đen và sơ mi trắng, đứng trước nền xám sáng dưới ánh nắng">
+        <div class="hero-badge"><span class="live-dot" aria-hidden="true"></span>Video ngắn &amp; livestream trên TikTok</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Về mình -->
+  <section id="ve-minh">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Về mình</span>
+        <h2 class="section-title">Học marketing, sống cùng thời trang</h2>
+      </div>
+      <div class="card about-card reveal d1">
+        <p>Mình là <strong>Ng Ah Tiến</strong>, sinh viên ngành <strong>Digital Marketing</strong> tại Cao đẳng FPT Polytechnic, dự kiến tốt nghiệp năm 2027.</p>
+        <p>Hiện mình đang xây dựng từ đầu một kênh <strong>affiliate thời trang trên TikTok</strong>, theo đuổi phong cách tối giản và Hàn Quốc, với những món đồ unisex ở mức giá tầm trung.</p>
+        <p>Mình dùng <strong>AI để tự động hóa quy trình làm nội dung</strong>: từ nghiên cứu, viết kịch bản, làm video đến đăng bài và đo lường hiệu quả.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Phong cách & kênh -->
+  <section id="phong-cach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Phong cách &amp; kênh</span>
+        <h2 class="section-title">Gu ăn mặc và nơi mình xuất hiện</h2>
+      </div>
+      <div class="style-grid">
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+          <h3>Phong cách</h3>
+          <p>Gọn gàng, dễ phối, mặc được cho cả nam và nữ.</p>
+          <ul class="tags" style="margin-top:16px">
+            <li class="tag">Tối giản</li>
+            <li class="tag">Hàn Quốc</li>
+            <li class="tag">Unisex</li>
+            <li class="tag">Tầm trung 200k–500k</li>
+          </ul>
+        </div>
+        <div class="card reveal d1">
+          <h3 style="margin-bottom:8px">Kênh</h3>
+          <div class="channel">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.73 5.73 0 0 0-.77-.05A5.69 5.69 0 0 0 4.17 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg></div>
+            <div><b>TikTok</b><span>Video ngắn và livestream</span></div>
+          </div>
+          <div class="channel">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></div>
+            <div><b>Facebook</b><span>Bài đăng gắn link Shopee</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery" aria-label="Ảnh outfit (sắp cập nhật)">
+        <!-- THAY ẢNH OUTFIT: thay từng ô .ph bằng <img src="outfit-1.webp" alt="..."> -->
+        <div class="ph reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 01</span>Ảnh outfit sắp cập nhật</div>
+        <div class="ph reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 02</span>Ảnh outfit sắp cập nhật</div>
+        <div class="ph reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 03</span>Ảnh outfit sắp cập nhật</div>
+        <div class="ph reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 04</span>Ảnh outfit sắp cập nhật</div>
+        <div class="ph reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 05</span>Ảnh outfit sắp cập nhật</div>
+        <div class="ph reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span class="ph-num">OUTFIT 06</span>Ảnh outfit sắp cập nhật</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Hợp tác với nhãn hàng -->
+  <section id="hop-tac" style="padding-top:0">
+    <div class="collab">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dành cho nhãn hàng &amp; shop thời trang</span>
+          <h2 class="section-title">Hợp tác với mình</h2>
+          <p class="section-lead">Những hình thức mình có thể cùng nhãn hàng triển khai trên TikTok và Shopee.</p>
+        </div>
+        <div class="grid grid-2 grid-4">
+          <div class="card reveal">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/></svg></div>
+            <h3>Video review / phối đồ</h3>
+            <p>Video ngắn giới thiệu sản phẩm và gợi ý cách phối theo phong cách tối giản, Hàn Quốc.</p>
+          </div>
+          <div class="card reveal d1">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <h3>KOC</h3>
+            <p>Trải nghiệm sản phẩm thật và chia sẻ cảm nhận như một người dùng.</p>
+          </div>
+          <div class="card reveal d2">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <h3>Affiliate</h3>
+            <p>Gắn link sản phẩm qua TikTok Shop và Shopee.</p>
+          </div>
+          <div class="card reveal d3">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg></div>
+            <h3>Livestream</h3>
+            <p>Giới thiệu và bán sản phẩm trực tiếp trên TikTok.</p>
+          </div>
+        </div>
+        <p class="collab-note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Tự làm trọn từ ý tưởng đến đăng bài và báo cáo số liệu.
+        </p>
+        <a class="btn btn-primary reveal" href="#lien-he">Liên hệ hợp tác</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Dịch vụ -->
+  <section id="dich-vu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Dịch vụ</span>
+        <h2 class="section-title">Mình có thể làm gì cho bạn</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card service reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10.5 9 4 3-4 3V9z"/></svg></div>
+          <h3>Làm TikTok trọn gói</h3>
+          <p>Một người lo toàn bộ quy trình của một kênh TikTok:</p>
+          <ol class="flow">
+            <li>Ý tưởng</li><li>Kịch bản</li><li>Quay</li><li>Dựng CapCut</li><li>Đăng</li><li>Trả lời bình luận</li><li>Đọc số liệu</li><li>Chạy ads</li>
+          </ol>
+        </article>
+        <article class="card service reveal d1">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Tự động hóa quy trình bằng AI</h3>
+          <p>Dùng AI để rút ngắn từng khâu làm nội dung:</p>
+          <ol class="flow">
+            <li>Nghiên cứu</li><li>Kịch bản</li><li>Làm video</li><li>Đăng đa kênh</li><li>Đo lường</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Quy trình làm việc -->
+  <section id="quy-trinh" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quy trình làm việc</span>
+        <h2 class="section-title">5 bước, nối liền một mạch</h2>
+        <p class="section-lead">Quy trình làm nội dung affiliate mà mình đang hướng tới tự động hóa từ đầu đến cuối.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-num">1</span><div class="step-body"><b>Nghiên cứu</b><span>Xu hướng, sản phẩm, đối thủ</span></div></li>
+        <li class="step reveal d1"><span class="step-num">2</span><div class="step-body"><b>Kịch bản</b><span>Lên ý tưởng và viết kịch bản</span></div></li>
+        <li class="step reveal d2"><span class="step-num">3</span><div class="step-body"><b>Làm video</b><span>Quay, dựng, tạo hình ảnh</span></div></li>
+        <li class="step reveal d3"><span class="step-num">4</span><div class="step-body"><b>Đăng đa kênh</b><span>TikTok và Facebook</span></div></li>
+        <li class="step reveal"><span class="step-num">5</span><div class="step-body"><b>Đo lường</b><span>Đánh giá hiệu quả để điều chỉnh</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Kinh nghiệm -->
+  <section id="kinh-nghiem" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kinh nghiệm</span>
+        <h2 class="section-title">Đã làm thật</h2>
+      </div>
+      <article class="card exp reveal d1">
+        <div>
+          <h3>RoveMem</h3>
+          <p style="margin-top:4px">Thương hiệu thời trang nam</p>
+        </div>
+        <div>
+          <div class="exp-meta">
+            <span class="tag">Phụ trách kênh TikTok</span>
+            <span class="tag">Đồ án nhóm · 2 tháng</span>
+          </div>
+          <p>Phụ trách toàn bộ kênh TikTok cho thương hiệu thời trang nam RoveMem (đồ án nhóm, 2 tháng): từ ý tưởng, kịch bản, quay dựng, đăng bài, tương tác đến đọc số liệu và chạy quảng cáo.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. Kỹ năng & công cụ -->
+  <section id="ky-nang" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kỹ năng &amp; công cụ</span>
+        <h2 class="section-title">Bộ đồ nghề hằng ngày</h2>
+      </div>
+      <div class="skill-grid">
+        <div class="card skill-card reveal"><h3>Video</h3><ul class="tags"><li class="tag">CapCut</li></ul></div>
+        <div class="card skill-card reveal d1"><h3>Thiết kế</h3><ul class="tags"><li class="tag">Canva</li></ul></div>
+        <div class="card skill-card reveal d2"><h3>Quảng cáo</h3><ul class="tags"><li class="tag">Facebook Ads</li><li class="tag">Google Ads</li><li class="tag">Shopee Ads</li><li class="tag">TikTok Ads</li></ul></div>
+        <div class="card skill-card reveal"><h3>SEO &amp; Web</h3><ul class="tags"><li class="tag">SEO</li><li class="tag">WordPress</li></ul></div>
+        <div class="card skill-card reveal d1"><h3>Đo lường</h3><ul class="tags"><li class="tag">Google Analytics</li></ul></div>
+        <div class="card skill-card reveal d2"><h3>AI</h3><ul class="tags"><li class="tag">Claude</li><li class="tag">Google Flow / Veo 3</li><li class="tag">ChatGPT</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Học vấn -->
+  <section id="hoc-van" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Học vấn</span>
+        <h2 class="section-title">Nền tảng</h2>
+      </div>
+      <div class="card edu reveal d1">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <div>
+          <h3>Cao đẳng FPT Polytechnic</h3>
+          <p>Ngành Digital Marketing · Dự kiến tốt nghiệp năm 2027</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Liên hệ -->
+  <section id="lien-he" style="padding-top:0">
+    <div class="wrap">
+      <div class="card contact-card reveal">
+        <span class="eyebrow">Liên hệ</span>
+        <h2 class="section-title">Cùng làm điều gì đó nhé</h2>
+        <p class="section-lead">Nhãn hàng, shop thời trang hay bạn cần người làm TikTok: nhắn cho mình qua kênh tiện nhất.</p>
+        <div class="contact-list">
+          <!-- Số Zalo không ghi thẳng trong mã: được ghép lại khi bấm nút (xem script cuối trang) -->
+          <a class="contact-btn" href="#lien-he" data-zalo="923 985 973 0" rel="noopener">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3a8.6 8.6 0 0 1 9 8.5z"/></svg></span>
+            <span>Zalo<small>Nhắn tin trực tiếp</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-btn" href="https://www.facebook.com/tute.tien.5895" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>
+            <span>Facebook<small>Gửi tin nhắn</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-btn is-main" href="https://www.tiktok.com/@tinen" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.73 5.73 0 0 0-.77-.05A5.69 5.69 0 0 0 4.17 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg></span>
+            <span>TikTok<small>@tinen</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 11. Chân trang -->
+<footer>
+  <div class="wrap">© 2026 Ng Ah Tiến</div>
+</footer>
+
+<script>
+(function () {
+  var bar = document.getElementById('topbar');
+  function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    for (var i = 0; i < items.length; i++) items[i].classList.add('in');
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  for (var j = 0; j < items.length; j++) io.observe(items[j]);
+})();
+</script>
+<script>
+  /* Ẩn số Zalo khỏi mã nguồn: số được lưu đảo ngược, chia nhóm, chỉ ghép lại khi người xem bấm nút */
+  document.querySelectorAll('[data-zalo]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var n = a.getAttribute('data-zalo').replace(/\s/g, '').split('').reverse().join('');
+      window.open('https://zalo.me/' + n, '_blank', 'noopener');
+    });
+  });
+</script>
+</body>
+</html>
